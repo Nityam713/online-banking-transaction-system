@@ -51,6 +51,27 @@ The Online Banking Transaction System is a console-based core Java application d
 - Logs all transactions with timestamp
 - Uses file handling for persistent storage
 
+## Getting Started
+
+### Download or Clone the Project
+
+1. **If downloading from GitHub:**
+   - Download the project as ZIP file
+   - Extract it to a folder of your choice (e.g., `C:\Projects\` on Windows or `~/Projects/` on Linux/Mac)
+   - Remember the path where you extracted the project
+
+2. **If cloning from GitHub:**
+   ```bash
+   git clone https://github.com/Nityam713/online-banking-transaction-system.git
+   cd online-banking-transaction-system
+   ```
+
+3. **Note your project folder path:**
+   - This is the folder containing all `.java` files (MainApp.java, Account.java, etc.)
+   - You'll need to navigate to this folder in terminal/command prompt for compilation and running
+
+---
+
 ## Prerequisites
 
 Before starting, make sure you have:
@@ -188,10 +209,12 @@ Enter your root password when prompted.
 3. Download the ZIP file (e.g., `mysql-connector-j-8.4.0.zip`)
 4. Extract the ZIP file
 5. Find the JAR file inside (e.g., `mysql-connector-j-8.4.0.jar`)
-6. Copy the JAR file to your project folder:
-   ```
-   /home/review/nityam/online_banking_transaction_system/
-   ```
+6. **Copy the JAR file to your project folder** (the same folder where your `.java` files like `MainApp.java`, `Account.java`, etc. are located)
+
+**How to find your project folder:**
+- It's the folder containing: `MainApp.java`, `Account.java`, `DatabaseUtility.java`, `TransactionService.java`, `TransactionLogger.java`
+- On Windows: Right-click on any `.java` file → Properties → Location
+- On Linux/Mac: Use `pwd` command when you're in the project folder
 
 **Note:** The JAR file name might be slightly different (like `mysql-connector-java-8.0.33.jar`). Use the exact filename you downloaded.
 
@@ -215,31 +238,57 @@ private static final String DB_PASSWORD = "banking123";
 
 ### Step 6: Compile the Application
 
-Open terminal/command prompt and navigate to the project folder:
+1. **Open Terminal (Linux/Mac) or Command Prompt (Windows)**
 
-#### For Linux/Mac:
-```bash
-cd /home/review/nityam/online_banking_transaction_system
-javac -cp ".:mysql-connector-j-8.4.0.jar" *.java
-```
+2. **Navigate to your project folder** (where all `.java` files are located):
+   
+   #### For Linux/Mac:
+   ```bash
+   cd /path/to/your/project/folder
+   ```
+   **Example:** If your project is in `~/Projects/online-banking-transaction-system`, use:
+   ```bash
+   cd ~/Projects/online-banking-transaction-system
+   ```
+   
+   #### For Windows:
+   ```cmd
+   cd C:\path\to\your\project\folder
+   ```
+   **Example:** If your project is in `C:\Projects\online-banking-transaction-system`, use:
+   ```cmd
+   cd C:\Projects\online-banking-transaction-system
+   ```
+   
+   **Tip:** You can also navigate by:
+   - **Windows:** Open File Explorer → Go to project folder → Right-click → "Open in Terminal" or "Open PowerShell window here"
+   - **Linux/Mac:** Right-click project folder → "Open in Terminal" or drag folder to terminal
 
-**Note:** Replace `mysql-connector-j-8.4.0.jar` with your actual JAR filename.
+2. **Compile all Java files:**
+   
+   #### For Linux/Mac:
+   ```bash
+   javac -cp ".:mysql-connector-j-8.4.0.jar" *.java
+   ```
+   
+   #### For Windows:
+   ```cmd
+   javac -cp ".;mysql-connector-j-8.4.0.jar" *.java
+   ```
+   
+   **Important Notes:**
+   - **Linux/Mac:** Use colon (`:`) in classpath
+   - **Windows:** Use semicolon (`;`) in classpath
+   - Replace `mysql-connector-j-8.4.0.jar` with your actual JAR filename (the one you downloaded)
 
-#### For Windows:
-```cmd
-cd C:\path\to\online_banking_transaction_system
-javac -cp ".;mysql-connector-j-8.4.0.jar" *.java
-```
-
-**Note:** 
-- Use semicolon (`;`) instead of colon (`:`) for Windows classpath
-- Replace `mysql-connector-j-8.4.0.jar` with your actual JAR filename
-
-If compilation is successful, you should see `.class` files created in the folder.
+3. **Verify compilation:**
+   If compilation is successful, you should see `.class` files created in the folder (e.g., `MainApp.class`, `Account.class`, etc.).
 
 ---
 
 ### Step 7: Run the Application
+
+Make sure you're in the project folder (same folder where `.java` and `.class` files are located).
 
 #### For Linux/Mac:
 ```bash
@@ -251,7 +300,11 @@ java -cp ".:mysql-connector-j-8.4.0.jar" MainApp
 java -cp ".;mysql-connector-j-8.4.0.jar" MainApp
 ```
 
-**Note:** Replace `mysql-connector-j-8.4.0.jar` with your actual JAR filename.
+**Important Notes:**
+- **Linux/Mac:** Use colon (`:`) in classpath
+- **Windows:** Use semicolon (`;`) in classpath
+- Replace `mysql-connector-j-8.4.0.jar` with your actual JAR filename
+- Make sure you're in the project folder before running
 
 You should see the menu:
 ```
@@ -321,13 +374,21 @@ You should see:
 
 ## Transaction Log File
 
-After running transactions, a file named `transaction_log.txt` will be created in your project folder. This file contains all transaction history with timestamps.
+After running transactions, a file named `transaction_log.txt` will be created in your project folder (same folder where you run the application). This file contains all transaction history with timestamps.
 
 To view the log:
+
+#### For Linux/Mac:
 ```bash
-cat transaction_log.txt    # Linux/Mac
-type transaction_log.txt   # Windows
+cat transaction_log.txt
 ```
+
+#### For Windows:
+```cmd
+type transaction_log.txt
+```
+
+**Note:** Make sure you're in the project folder when viewing the log file.
 
 ---
 
